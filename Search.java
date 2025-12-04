@@ -2,6 +2,7 @@
 import java.util.*;
 import java.io.IOException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Paths;
 
 public class Search {
@@ -15,11 +16,6 @@ public class Search {
         String pattern = args[0];
         String file = args[1];
 
-        if (!file.contains(".txt")){
-            System.out.println("Incorrect file name");
-            return;
-        }
-
         searchFile(pattern, file);
     }
 
@@ -31,8 +27,11 @@ public class Search {
                     System.out.println(line);
                 }
             });
+        } catch (NoSuchFileException e) {
+            System.out.println("Error: No such file found.");
+
         } catch (IOException e){
-            e.printStackTrace();
-        }
+            System.out.println("Error reading from file.");
+        } 
     }
 }
